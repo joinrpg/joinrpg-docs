@@ -6,6 +6,7 @@
 .. toctree::
     :maxdepth: 2
 
+    call_to_larp/index
     medical_info/index
     old-browser
     personal_data_policy/index
