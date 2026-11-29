@@ -11,7 +11,6 @@ JoinRPG
     :maxdepth: 3
     
     recovery-2026
-    call_for_larp/index
     register/index
     for_players/index
     project/index
