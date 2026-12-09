@@ -48,7 +48,7 @@ jobs:
           path: build_html
 
       - name: Set up S3cmd cli tool
-        uses: s3-actions/s3cmd@v2.0.1
+        uses: s3-actions/s3cmd@v3.0.0
         with:
             provider: yandex
             region: ru-central1
