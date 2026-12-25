@@ -24,5 +24,6 @@ JoinRPG
     plot/index
     schedule/index
     checkin/index
+    ai_assistants/index
     api/index
     misc
