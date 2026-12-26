@@ -49,61 +49,61 @@
     * - Программа
       - Состояние
       - Примечание
-    * - :ref:`ChatGPT, сайт <ai-chatgpt>`
+    * - |chatgpt| :ref:`ChatGPT, сайт <ai-chatgpt>`
       - Проверено
       -
-    * - :ref:`ChatGPT, приложение <ai-chatgpt>`
+    * - |chatgpt| :ref:`ChatGPT, приложение <ai-chatgpt>`
       - Проверено
       - Сервер нужно сначала добавить на сайте
-    * - :ref:`Claude Code <ai-claude-code>`
+    * - |claude-code| :ref:`Claude Code <ai-claude-code>`
       - Проверено
       -
-    * - :ref:`OpenCode CLI <ai-opencode-cli>`
+    * - |opencode| :ref:`OpenCode CLI <ai-opencode-cli>`
       - Проверено
       -
-    * - :ref:`OpenCode Desktop <ai-opencode-desktop>`
+    * - |opencode| :ref:`OpenCode Desktop <ai-opencode-desktop>`
       - Проверено
       -
-    * - :ref:`Perplexity, сайт <ai-perplexity>`
+    * - |perplexity| :ref:`Perplexity, сайт <ai-perplexity>`
       - Проверено
       -
-    * - :ref:`Алиса AI <ai-alice>`
+    * - |alice| :ref:`Алиса AI <ai-alice>`
       - Проверено
       - Только в режиме «Действуй!»
-    * - :ref:`Claude, сайт и приложения <ai-claude>`
+    * - |claude| :ref:`Claude, сайт и приложения <ai-claude>`
       - Вероятно работает
       -
-    * - :ref:`Codex CLI <ai-codex>`
+    * - |codex| :ref:`Codex CLI <ai-codex>`
       - Вероятно работает
       -
-    * - :ref:`Perplexity, приложение <ai-perplexity>`
+    * - |perplexity| :ref:`Perplexity, приложение <ai-perplexity>`
       - Вероятно работает
       - Сервер нужно сначала добавить на сайте
-    * - :ref:`Open WebUI <ai-open-webui>`
+    * - |open-webui| :ref:`Open WebUI <ai-open-webui>`
       - Вероятно работает
       - Нужна версия 0.14.0 или новее и публичный адрес
-    * - :ref:`VS Code (Copilot Chat) <ai-vscode>`
+    * - |vscode| :ref:`VS Code (Copilot Chat) <ai-vscode>`
       - Вероятно работает
       - Нужна версия 1.106 или новее
-    * - Cursor
+    * - |cursor| Cursor
       - Не проверяли
       - Поддержка CIMD официально не объявлена
-    * - DeepSeek, сайт
+    * - |deepseek| DeepSeek, сайт
       - Не работает
       - Нельзя добавить свой MCP-сервер
-    * - Gemini, сайт
+    * - |gemini| Gemini, сайт
       - Не работает
       - Не поддерживает CIMD
-    * - Kimi
+    * - |kimi| Kimi
       - Не работает
       - Kimi Code и Kimi Work не поддерживают CIMD; на сайте нельзя добавить свой MCP-сервер
-    * - Qwen, сайт
+    * - |qwen| Qwen, сайт
       - Не работает
       - Нельзя добавить свой MCP-сервер
-    * - Qwen Code
+    * - |qwen| Qwen Code
       - Не работает
       - Не поддерживает CIMD
-    * - ГигаЧат, сайт
+    * - |gigachat| ГигаЧат, сайт
       - Не работает
       - Нельзя добавить свой MCP-сервер
 
@@ -141,3 +141,80 @@
 Чтобы изменить список проектов, отзовите доступ и подключите JoinRpg в программе заново. При подключении отметьте нужные проекты.
 
 Ассистент всегда теряет доступ к проекту, когда вы перестаете быть в нём мастером.
+
+.. Иконки программ для таблицы. PNG, а не SVG: страница собирается и в PDF.
+
+.. |chatgpt| image:: icons/chatgpt.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |claude-code| image:: icons/claude-code.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |opencode| image:: icons/opencode.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |perplexity| image:: icons/perplexity.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |alice| image:: icons/alice.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |claude| image:: icons/claude.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |codex| image:: icons/codex.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |open-webui| image:: icons/open-webui.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |vscode| image:: icons/vscode.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |cursor| image:: icons/cursor.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |deepseek| image:: icons/deepseek.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |gemini| image:: icons/gemini.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |kimi| image:: icons/kimi.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |qwen| image:: icons/qwen.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |gigachat| image:: icons/gigachat.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
