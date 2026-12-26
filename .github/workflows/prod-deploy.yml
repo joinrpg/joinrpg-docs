@@ -27,7 +27,7 @@ jobs:
       - name: Build static files
         run: |
           cd docs
-          make html-all
+          make html-all SPHINXOPTS=-W
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7.0.2

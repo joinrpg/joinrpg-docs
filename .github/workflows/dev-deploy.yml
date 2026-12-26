@@ -29,7 +29,7 @@ jobs:
       - name: Build static files
         run: |
           cd docs
-          make html-all
+          make html-all SPHINXOPTS=-W
         env:
           DOCS_HOME_URL: https://dev.joinrpg.ru
 
