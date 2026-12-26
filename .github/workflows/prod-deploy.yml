@@ -6,6 +6,11 @@ on:
       - master
   workflow_dispatch:
 
+# Параллельные деплои перезаписывают файлы друг друга
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build Sphinx docs
@@ -58,9 +63,9 @@ jobs:
       - name: sync to s3
         run: |
           cd build_html
-          s3cmd sync --recursive --exclude "*.css" --exclude "*.js" * s3://docs.joinrpg.ru
-          s3cmd sync --recursive --include "*.css" * --mime-type="text/css" s3://docs.joinrpg.ru
-          s3cmd sync --recursive --include "*.js" * --mime-type="application/javascript" s3://docs.joinrpg.ru
+          # put, а не sync: sync пропускает файлы с тем же содержимым и не исправляет неверный Content-Type.
+          # Тип определяем по расширению: mime magic ошибается на css и js
+          s3cmd put --recursive --no-mime-magic --guess-mime-type * s3://docs.joinrpg.ru/
 
   deploy-selectel:
     name: Deploy to docs.joinrpg.ru Selectel S3
@@ -95,6 +100,6 @@ jobs:
       - name: sync to s3
         run: |
           cd build_html
-          s3cmd sync --recursive --exclude "*.css" --exclude "*.js" * s3://docs.joinrpg.ru
-          s3cmd sync --recursive --include "*.css" * --mime-type="text/css" s3://docs.joinrpg.ru
-          s3cmd sync --recursive --include "*.js" * --mime-type="application/javascript" s3://docs.joinrpg.ru
+          # put, а не sync: sync пропускает файлы с тем же содержимым и не исправляет неверный Content-Type.
+          # Тип определяем по расширению: mime magic ошибается на css и js
+          s3cmd put --recursive --no-mime-magic --guess-mime-type * s3://docs.joinrpg.ru/

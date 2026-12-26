@@ -45,6 +45,10 @@ jobs:
     # PR от dependabot не получают секреты репозитория, поэтому деплой
     # для них всегда падал бы. Сборка (job build) при этом проверяется.
     if: github.actor != 'dependabot[bot]'
+    # Параллельные деплои разных веток перезаписывают файлы друг друга
+    concurrency:
+      group: deploy-dev
+      cancel-in-progress: false
     runs-on: ubuntu-latest
 
     steps:
@@ -65,15 +69,19 @@ jobs:
       - name: sync to s3
         run: |
           cd build_html
-          s3cmd sync --recursive --exclude "*.css" --exclude "*.js" * s3://docs.dev.joinrpg.ru
-          s3cmd sync --recursive --include "*.css" * --mime-type="text/css" s3://docs.dev.joinrpg.ru
-          s3cmd sync --recursive --include "*.js" * --mime-type="application/javascript" s3://docs.dev.joinrpg.ru
+          # put, а не sync: sync пропускает файлы с тем же содержимым и не исправляет неверный Content-Type.
+          # Тип определяем по расширению: mime magic ошибается на css и js
+          s3cmd put --recursive --no-mime-magic --guess-mime-type * s3://docs.dev.joinrpg.ru/
 
   deploy-selectel:
     name: Deploy to docs.dev.joinrpg.ru Selectel S3
     needs: build
     # PR от dependabot не получают секреты репозитория (см. job deploy)
     if: github.actor != 'dependabot[bot]'
+    # Параллельные деплои разных веток перезаписывают файлы друг друга
+    concurrency:
+      group: deploy-selectel-dev
+      cancel-in-progress: false
     runs-on: ubuntu-latest
 
     steps:
@@ -104,6 +112,6 @@ jobs:
       - name: sync to s3
         run: |
           cd build_html
-          s3cmd sync --recursive --exclude "*.css" --exclude "*.js" * s3://docs.dev.joinrpg.ru
-          s3cmd sync --recursive --include "*.css" * --mime-type="text/css" s3://docs.dev.joinrpg.ru
-          s3cmd sync --recursive --include "*.js" * --mime-type="application/javascript" s3://docs.dev.joinrpg.ru
+          # put, а не sync: sync пропускает файлы с тем же содержимым и не исправляет неверный Content-Type.
+          # Тип определяем по расширению: mime magic ошибается на css и js
+          s3cmd put --recursive --no-mime-magic --guess-mime-type * s3://docs.dev.joinrpg.ru/
