@@ -1,0 +1,21 @@
+# Локальная сборка документации, см. README.md
+x-docs: &docs
+  build: .
+  image: joinrpg-docs
+  init: true
+  volumes:
+    - ./docs:/docs:ro
+
+services:
+  # Та же проверка, что в CI. Результат пишется внутрь контейнера, поэтому сборка
+  # всегда чистая: при инкрементальной Sphinx не повторяет старые предупреждения
+  check:
+    <<: *docs
+    command: make html-all SPHINXOPTS=-W BUILDDIR=/tmp/build
+
+  # Сборка и просмотр на http://localhost:8000
+  serve:
+    <<: *docs
+    command: sh -c "make html BUILDDIR=/tmp/build && exec python -m http.server 8000 --directory /tmp/build/html"
+    ports:
+      - "127.0.0.1:8000:8000"

@@ -8,7 +8,16 @@
 
 ## Команды сборки
 
-Установка зависимостей и сборка HTML из каталога `docs/`:
+Основной способ локальной проверки — Docker (из корня репозитория), локальный Python не нужен:
+
+```bash
+docker compose run --rm --build check   # та же проверка, что в CI (html-all с -W), всегда чистая сборка
+docker compose up --build serve         # сборка и просмотр на http://localhost:8000
+```
+
+Версия Python задана в трёх местах, меняйте их вместе: `.python-version` (его читают workflow), `Dockerfile`, `.readthedocs.yaml`.
+
+Без Docker нужен Python 3.13 и `make`; установка зависимостей и сборка HTML из каталога `docs/`:
 
 ```bash
 pip install -r docs/requirements.txt
@@ -25,7 +34,7 @@ make dummy       # проверка синтаксиса исходников б
 
 - `.github/workflows/dev-deploy.yml`: запускается при каждом push в ветки, отличные от master, собирает через `make html-all`, синхронизирует с `docs.dev.joinrpg.ru` (Yandex S3).
 - `.github/workflows/prod-deploy.yml`: запускается при push в `master`, собирает через `make html-all`, синхронизирует с `docs.joinrpg.ru` (Yandex S3).
-- Шаг "Build static files" в этих workflow — место, где видны предупреждения/ошибки линтера и сборки — проверяйте его при падении сборки (см. README). Sphinx запускается там с `-W`: любое предупреждение валит сборку, и деплоя не будет. Проверить так же локально: `make html-all SPHINXOPTS=-W`.
+- Шаг "Build static files" в этих workflow — место, где видны предупреждения/ошибки линтера и сборки — проверяйте его при падении сборки (см. README). Sphinx запускается там с `-W`: любое предупреждение валит сборку, и деплоя не будет. Проверить так же локально: `docker compose run --rm --build check`.
 - `.readthedocs.yaml` настраивает аналогичную сборку на Read the Docs (HTML, PDF, epub) с использованием `docs/conf.py` и `docs/requirements.txt`.
 
 ## Архитектура контента
