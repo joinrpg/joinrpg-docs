@@ -10,3 +10,4 @@
     medical_info/index
     old-browser
     personal_data_policy/index
+    recovery-2026
