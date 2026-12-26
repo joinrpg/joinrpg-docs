@@ -55,6 +55,9 @@
     * - |chatgpt| :ref:`ChatGPT, приложение <ai-chatgpt>`
       - Проверено
       - Сервер нужно сначала добавить на сайте
+    * - |claude| :ref:`Claude, сайт и приложения <ai-claude>`
+      - Проверено
+      -
     * - |claude-code| :ref:`Claude Code <ai-claude-code>`
       - Проверено
       -
@@ -70,9 +73,6 @@
     * - |alice| :ref:`Алиса AI <ai-alice>`
       - Проверено
       - Только в режиме «Действуй!»
-    * - |claude| :ref:`Claude, сайт и приложения <ai-claude>`
-      - Вероятно работает
-      -
     * - |codex| :ref:`Codex CLI <ai-codex>`
       - Вероятно работает
       -
