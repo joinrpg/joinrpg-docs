@@ -35,3 +35,9 @@ div.sphinxsidebar #searchbox input[type="submit"] {
         max-width: none;
     }
 }
+
+/* Icons of AI assistants next to their names in the status table. */
+img.tool-icon {
+    vertical-align: text-bottom;
+    margin-right: 0.25em;
+}
