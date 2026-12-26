@@ -25,7 +25,7 @@ make dummy       # проверка синтаксиса исходников б
 
 - `.github/workflows/dev-deploy.yml`: запускается при каждом push в ветки, отличные от master, собирает через `make html-all`, синхронизирует с `docs.dev.joinrpg.ru` (Yandex S3).
 - `.github/workflows/prod-deploy.yml`: запускается при push в `master`, собирает через `make html-all`, синхронизирует с `docs.joinrpg.ru` (Yandex S3).
-- Шаг "Build static files" в этих workflow — место, где видны предупреждения/ошибки линтера и сборки — проверяйте его при падении сборки (см. README).
+- Шаг "Build static files" в этих workflow — место, где видны предупреждения/ошибки линтера и сборки — проверяйте его при падении сборки (см. README). Sphinx запускается там с `-W`: любое предупреждение валит сборку, и деплоя не будет. Проверить так же локально: `make html-all SPHINXOPTS=-W`.
 - `.readthedocs.yaml` настраивает аналогичную сборку на Read the Docs (HTML, PDF, epub) с использованием `docs/conf.py` и `docs/requirements.txt`.
 
 ## Архитектура контента
