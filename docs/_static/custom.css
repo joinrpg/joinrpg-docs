@@ -20,3 +20,18 @@ div.sphinxsidebar #searchbox input[type="submit"] {
     white-space: nowrap;
     padding: 0.25em 0.6em;
 }
+
+/* Use more horizontal space on wide screens: alabaster fixes the page at 940px,
+   and basic.css limits the text to 800px. The page_width theme option is not used
+   because it also moves the breakpoint of the mobile layout. */
+@media screen and (min-width: 941px) {
+    div.document,
+    div.footer {
+        width: auto;
+        max-width: 1140px;
+    }
+
+    div.body {
+        max-width: none;
+    }
+}
