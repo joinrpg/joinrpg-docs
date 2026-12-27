@@ -11,7 +11,7 @@ services:
   # всегда чистая: при инкрементальной Sphinx не повторяет старые предупреждения
   check:
     <<: *docs
-    command: make html-all SPHINXOPTS=-W BUILDDIR=/tmp/build
+    command: make site SPHINXOPTS=-W LATEXMKOPTS=-interaction=nonstopmode BUILDDIR=/tmp/build
 
   # Сборка и просмотр на http://localhost:8000
   serve:

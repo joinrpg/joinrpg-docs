@@ -11,7 +11,7 @@
 Основной способ локальной проверки — Docker (из корня репозитория), локальный Python не нужен:
 
 ```bash
-docker compose run --rm --build check   # та же проверка, что в CI (html-all с -W), всегда чистая сборка
+docker compose run --rm --build check   # та же проверка, что в CI (site с -W: HTML, PDF и epub), всегда чистая сборка
 docker compose up --build serve         # сборка и просмотр на http://localhost:8000
 ```
 
@@ -23,7 +23,8 @@ docker compose up --build serve         # сборка и просмотр на 
 pip install -r docs/requirements.txt
 cd docs
 make html        # сборка HTML в docs/_build/html
-make html-all    # дополнительно собирает копию для старых URL в docs/_build/html/ru/latest (используется в CI)
+make html-all    # дополнительно собирает копию для старых URL в docs/_build/html/ru/latest
+make site        # html-all плюс joinrpg.pdf и joinrpg.epub в docs/_build/html (используется в CI, нужен LaTeX)
 make linkcheck   # проверка внешних ссылок
 make dummy       # проверка синтаксиса исходников без генерации результата
 ```
@@ -32,9 +33,11 @@ make dummy       # проверка синтаксиса исходников б
 
 ## CI / деплой
 
-- `.github/workflows/dev-deploy.yml`: запускается при каждом push в ветки, отличные от master, собирает через `make html-all`, синхронизирует с `docs.dev.joinrpg.ru` (Yandex S3).
-- `.github/workflows/prod-deploy.yml`: запускается при push в `master`, собирает через `make html-all`, синхронизирует с `docs.joinrpg.ru` (Yandex S3).
+- `.github/workflows/dev-deploy.yml`: запускается при каждом push в ветки, отличные от master, собирает через `make site`, синхронизирует с `docs.dev.joinrpg.ru` (Yandex S3).
+- `.github/workflows/prod-deploy.yml`: запускается при push в `master`, собирает через `make site`, синхронизирует с `docs.joinrpg.ru` (Yandex S3).
 - Шаг "Build static files" в этих workflow — место, где видны предупреждения/ошибки линтера и сборки — проверяйте его при падении сборки (см. README). Sphinx запускается там с `-W`: любое предупреждение валит сборку, и деплоя не будет. Проверить так же локально: `docker compose run --rm --build check`.
+- PDF и epub публикуются в корне сайта (`/joinrpg.pdf`, `/joinrpg.epub`), ссылки на них — в `docs/_templates/downloads.html`; они видны только в сборке `make site`. Пакеты LaTeX перечислены в `Dockerfile` и обоих workflow, меняйте их вместе.
+- Расширения картинок пишите строчными (`.png`, `.jpg`): с `.PNG` и `.JPG` сборка epub выдаёт предупреждение и падает.
 - `.readthedocs.yaml` настраивает аналогичную сборку на Read the Docs (HTML, PDF, epub) с использованием `docs/conf.py` и `docs/requirements.txt`.
 
 ## Архитектура контента
