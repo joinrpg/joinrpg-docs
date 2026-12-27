@@ -70,7 +70,11 @@ html-all: html html-old
 # The sidebar links are enabled only here, where the files really exist.
 .PHONY: site
 site: HTMLOPTS = -A show_downloads=1
+site: export DOCS_BUILD_DATE := $(shell date +%F)
 site: html-all latexpdf epub
+	rm -f $(BUILDDIR)/html/joinrpg.*
+	cp $(BUILDDIR)/latex/JoinRpg.pdf $(BUILDDIR)/html/joinrpg.$(subst -,.,$(DOCS_BUILD_DATE)).pdf
+	cp $(BUILDDIR)/epub/JoinRpg.epub $(BUILDDIR)/html/joinrpg.$(subst -,.,$(DOCS_BUILD_DATE)).epub
 	cp $(BUILDDIR)/latex/JoinRpg.pdf $(BUILDDIR)/html/joinrpg.pdf
 	cp $(BUILDDIR)/epub/JoinRpg.epub $(BUILDDIR)/html/joinrpg.epub
 	@echo

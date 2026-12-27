@@ -59,7 +59,9 @@ master_doc = 'index'
 project = u'JoinRpg'
 author = u'Vladimir Lebedev-Schmidthof'
 
-build_date = datetime.date.today()
+# make site передаёт дату сам, чтобы она совпала с датой в именах PDF и epub
+build_date = datetime.date.fromisoformat(
+    os.environ.get('DOCS_BUILD_DATE') or datetime.date.today().isoformat())
 copyright = f'2016–{build_date.year}, Команда JoinRpg'
 
 # Номеров версий у документации нет, вместо них дата сборки: сайт собирается
@@ -193,6 +195,7 @@ html_sidebars = {
 # URL of the main JoinRpg site, linked from the "На главную" sidebar item.
 # Overridden to the dev site by DOCS_HOME_URL in the dev-deploy CI workflow.
 html_context = {
+    'download_name': build_date.strftime('joinrpg.%Y.%m.%d'),
     'home_url': os.environ.get('DOCS_HOME_URL', 'https://joinrpg.ru'),
 }
 
