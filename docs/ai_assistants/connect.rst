@@ -40,7 +40,7 @@
 Что мы проверяли
 ----------------
 
-Состояние на 25 декабря 2026 года. С тех пор что-то могло измениться.
+Состояние на 27 декабря 2026 года. С тех пор что-то могло измениться.
 
 .. list-table::
     :header-rows: 1
@@ -86,17 +86,20 @@
       - Вероятно работает
       - Нужна версия 1.106 или новее
     * - |cursor| Cursor
-      - Не проверяли
-      - Поддержка CIMD официально не объявлена
+      - Не работает
+      - Не поддерживает CIMD (`обсуждение на форуме Cursor <https://forum.cursor.com/t/mcp-oauth-cimd-support-plans-and-timelines/148096>`__)
     * - |deepseek| DeepSeek, сайт
       - Не работает
       - Нельзя добавить свой MCP-сервер
     * - |gemini| Gemini, сайт
       - Не работает
       - Не поддерживает CIMD
+    * - |grok| Grok, сайт
+      - Не работает
+      - Просит слишком много разрешений (`задача <https://github.com/joinrpg/joinrpg-net/issues/6869>`__)
     * - |kimi| Kimi
       - Не работает
-      - Kimi Code и Kimi Work не поддерживают CIMD; на сайте нельзя добавить свой MCP-сервер
+      - Kimi Code и Kimi Work не поддерживают CIMD (`запрос разработчикам Kimi <https://github.com/MoonshotAI/kimi-code/issues/5070>`__); на сайте нельзя добавить свой MCP-сервер
     * - |qwen| Qwen, сайт
       - Не работает
       - Нельзя добавить свой MCP-сервер
@@ -200,6 +203,11 @@
     :class: tool-icon no-scaled-link
 
 .. |gemini| image:: icons/gemini.png
+    :alt:
+    :width: 20px
+    :class: tool-icon no-scaled-link
+
+.. |grok| image:: icons/grok.png
     :alt:
     :width: 20px
     :class: tool-icon no-scaled-link
