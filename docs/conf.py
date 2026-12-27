@@ -186,7 +186,7 @@ html_static_path = ['_static']
 # Custom sidebar templates, maps document names to template names.
 #
 html_sidebars = {
-        '**': ['hometoc.html', 'globaltoc.html', 'searchbox.html']
+        '**': ['hometoc.html', 'globaltoc.html', 'downloads.html', 'searchbox.html']
     }
 
 # URL of the main JoinRpg site, linked from the "На главную" sidebar item.
@@ -259,7 +259,7 @@ htmlhelp_basename = 'RST-Testdoc'
 latex_elements = {
      # The paper size ('letterpaper' or 'a4paper').
      #
-     # 'papersize': 'letterpaper',
+     'papersize': 'a4paper',
 
      # The font size ('10pt', '11pt' or '12pt').
      #

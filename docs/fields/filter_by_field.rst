@@ -3,7 +3,7 @@
 
 Поля персонажа типов «выбор» и «мультивыбор» автоматически формируют `специальные группы </groups/hidden-group.html#id5>`_, отображающиеся как часть сетки ролей.
 
-.. figure:: filter_by_meaning.PNG
+.. figure:: filter_by_meaning.png
        :width: 100 %
        :align: center
        :alt: Фильтр по значению поля

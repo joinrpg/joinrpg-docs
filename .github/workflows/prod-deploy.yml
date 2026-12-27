@@ -29,10 +29,16 @@ jobs:
         run: |
           pip install -r docs/requirements.txt
 
+      # Список пакетов должен совпадать с Dockerfile
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-cyrillic tex-gyre cm-super
+
       - name: Build static files
         run: |
           cd docs
-          make html-all SPHINXOPTS=-W
+          make site SPHINXOPTS=-W LATEXMKOPTS=-interaction=nonstopmode
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7.0.2

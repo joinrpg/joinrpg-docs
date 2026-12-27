@@ -27,6 +27,7 @@ help:
 	@echo "  applehelp  to make an Apple Help Book"
 	@echo "  devhelp    to make HTML files and a Devhelp project"
 	@echo "  epub       to make an epub"
+	@echo "  site       to make html-all plus PDF and epub, as published on the site"
 	@echo "  epub3      to make an epub3"
 	@echo "  latex      to make LaTeX files, you can set PAPER=a4 or PAPER=letter"
 	@echo "  latexpdf   to make LaTeX files and run them through pdflatex"
@@ -50,13 +51,13 @@ clean:
 
 .PHONY: html
 html:
-	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
+	$(SPHINXBUILD) -b html $(HTMLOPTS) $(ALLSPHINXOPTS) $(BUILDDIR)/html
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
 
 .PHONY: html-old
 html-old:
-	$(SPHINXBUILD) -b html -D html_baseurl='/ru/latest/' $(ALLSPHINXOPTS) $(BUILDDIR)/html/ru/latest
+	$(SPHINXBUILD) -b html -D html_baseurl='/ru/latest/' $(HTMLOPTS) $(ALLSPHINXOPTS) $(BUILDDIR)/html/ru/latest
 	@echo
 	@echo "Old link style version for backward compatibility built in $(BUILDDIR)/html/ru/latest"
 
@@ -64,6 +65,16 @@ html-old:
 html-all: html html-old
 	@echo
 	@echo "Build finished. HTML pages available at / and /ru/latest"
+
+# Everything published on the site: HTML plus the PDF and epub it links to.
+# The sidebar links are enabled only here, where the files really exist.
+.PHONY: site
+site: HTMLOPTS = -A show_downloads=1
+site: html-all latexpdf epub
+	cp $(BUILDDIR)/latex/JoinRpg.pdf $(BUILDDIR)/html/joinrpg.pdf
+	cp $(BUILDDIR)/epub/JoinRpg.epub $(BUILDDIR)/html/joinrpg.epub
+	@echo
+	@echo "Build finished. The site with PDF and epub is in $(BUILDDIR)/html."
 
 .PHONY: dirhtml
 dirhtml:
