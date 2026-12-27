@@ -67,6 +67,8 @@ html-all: html html-old
 	@echo "Build finished. HTML pages available at / and /ru/latest"
 
 # Everything published on the site: HTML plus the PDF and epub it links to.
+# The files have the build date in their names; joinrpg.pdf and joinrpg.epub are
+# copies of the latest version for permanent links.
 # The sidebar links are enabled only here, where the files really exist.
 .PHONY: site
 site: HTMLOPTS = -A show_downloads=1

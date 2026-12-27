@@ -72,11 +72,6 @@ jobs:
           # put, а не sync: sync пропускает файлы с тем же содержимым и не исправляет неверный Content-Type.
           # Тип определяем по расширению: mime magic ошибается на css и js
           s3cmd put --recursive --no-mime-magic --guess-mime-type * s3://docs.joinrpg.ru/
-          # joinrpg.pdf и joinrpg.epub перенаправляют на файл с датой в имени. Это полные копии:
-          # если хранилище не поддерживает редирект, оно отдаст сам файл
-          for ext in pdf epub; do
-            s3cmd put --no-mime-magic --guess-mime-type --add-header="x-amz-website-redirect-location:/$(ls joinrpg.*.$ext)" joinrpg.$ext s3://docs.joinrpg.ru/
-          done
 
   deploy-selectel:
     name: Deploy to docs.joinrpg.ru Selectel S3
@@ -114,8 +109,3 @@ jobs:
           # put, а не sync: sync пропускает файлы с тем же содержимым и не исправляет неверный Content-Type.
           # Тип определяем по расширению: mime magic ошибается на css и js
           s3cmd put --recursive --no-mime-magic --guess-mime-type * s3://docs.joinrpg.ru/
-          # joinrpg.pdf и joinrpg.epub перенаправляют на файл с датой в имени. Это полные копии:
-          # если хранилище не поддерживает редирект, оно отдаст сам файл
-          for ext in pdf epub; do
-            s3cmd put --no-mime-magic --guess-mime-type --add-header="x-amz-website-redirect-location:/$(ls joinrpg.*.$ext)" joinrpg.$ext s3://docs.joinrpg.ru/
-          done
