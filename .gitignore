@@ -2,3 +2,7 @@
 .venv*/
 venv/
 env/
+
+# Claude Code: worktree агентов и личные настройки
+.claude/worktrees/
+.claude/settings.local.json
