@@ -71,7 +71,8 @@ jobs:
           cd build_html
           # put, а не sync: sync пропускает файлы с тем же содержимым и не исправляет неверный Content-Type.
           # Тип определяем по расширению: mime magic ошибается на css и js
-          s3cmd put --recursive --no-mime-magic --guess-mime-type * s3://docs.joinrpg.ru/
+          # Для .txt указываем кодировку: без неё русский текст llms.txt могут прочитать неправильно
+          s3cmd put --recursive --no-mime-magic --guess-mime-type --encoding=UTF-8 --add-encoding-exts=txt * s3://docs.joinrpg.ru/
 
   deploy-selectel:
     name: Deploy to docs.joinrpg.ru Selectel S3
@@ -108,4 +109,5 @@ jobs:
           cd build_html
           # put, а не sync: sync пропускает файлы с тем же содержимым и не исправляет неверный Content-Type.
           # Тип определяем по расширению: mime magic ошибается на css и js
-          s3cmd put --recursive --no-mime-magic --guess-mime-type * s3://docs.joinrpg.ru/
+          # Для .txt указываем кодировку: без неё русский текст llms.txt могут прочитать неправильно
+          s3cmd put --recursive --no-mime-magic --guess-mime-type --encoding=UTF-8 --add-encoding-exts=txt * s3://docs.joinrpg.ru/

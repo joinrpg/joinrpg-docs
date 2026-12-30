@@ -173,7 +173,10 @@ html_static_path = ['_static']
 # .htaccess) here, relative to this directory. These files are copied
 # directly to the root of the documentation.
 #
-# html_extra_path = []
+html_extra_path = ['_extra']
+
+# llms.txt нужен только на сайте, а у epub нет для него mime-типа: предупреждение валит сборку
+epub_exclude_files = ['llms.txt']
 
 # If not None, a 'Last updated on:' timestamp is inserted at every page
 # bottom, using the given strftime format.
