@@ -40,7 +40,7 @@
 Что мы проверяли
 ----------------
 
-Состояние на 29 декабря 2026 года. С тех пор что-то могло измениться.
+Состояние на 1 января 2027 года. С тех пор что-то могло измениться.
 
 .. list-table::
     :header-rows: 1
@@ -76,6 +76,9 @@
     * - |codex| :ref:`Codex CLI <ai-codex>`
       - Проверено
       -
+    * - |grok| :ref:`Grok Build <ai-grok-build>`
+      - Проверено
+      - Терминальная программа, не сайт grok.com
     * - |perplexity| :ref:`Perplexity, приложение <ai-perplexity>`
       - Вероятно работает
       - Сервер нужно сначала добавить на сайте
@@ -99,7 +102,7 @@
       - Не поддерживает CIMD
     * - |grok| Grok, сайт
       - Не работает
-      - Просит слишком много разрешений (`задача <https://github.com/joinrpg/joinrpg-net/issues/6869>`__)
+      - Просит слишком много разрешений (`задача <https://github.com/joinrpg/joinrpg-net/issues/6869>`__). Для терминала используйте :ref:`Grok Build <ai-grok-build>`
     * - |kimi| Kimi
       - Не работает
       - Kimi Code и Kimi Work не поддерживают CIMD (`запрос разработчикам Kimi <https://github.com/MoonshotAI/kimi-code/issues/5070>`__); на сайте нельзя добавить свой MCP-сервер
